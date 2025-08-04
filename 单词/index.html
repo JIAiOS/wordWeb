@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海马记单词</title>
+    <style>
+        /* 保持原有样式不变 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+
+        .container {
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* 头部导航 */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-left: 360px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .logo-icon img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            color: #000;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 15px;
+            margin-right: 360px;
+        }
+
+        .download-btn {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn img {
+            width: 23px;
+            height: 23px;
+        }
+
+        .download-btn:hover {
+            background: #555;
+            transform: translateY(-2px);
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            padding: 0;
+        }
+
+        /* 修改：将图片设置为背景 */
+        .hero-image {
+            position: relative;
+            background-image: url('./images/center_img.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            width: 100%;
+            min-height: 80vh;
+            border-radius: 15px;
+            padding-bottom: 80px;
+            /* overflow: hidden; */
+        }
+
+        .hero-section {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-left: 360px;
+            max-width: 50%;
+        }
+
+        .hero-text {
+            text-align: left;
+            padding: 40px;
+            border-radius: 15px;
+            width: 579px;
+            /* background: red; */
+            margin-left: -200px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .middle-floating {
+            position: relative;
+            /* 改为相对定位 */
+            width: 1200px;
+            height: 411px;
+            margin: -200px auto 0;
+            margin-top: -100px;
+            /* 关键修改：向上移动200px */
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            /* 确保在背景图之上 */
+        }
+
+        .relative-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .middle-top-img {
+            display: flex;
+            width: 430px;
+            height: 129px;
+            justify-content: center;
+        }
+
+        .middle-top-img img {
+            margin-top: 55px;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .middle-items {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 50px;
+            margin-top: 50px;
+        }
+
+        .middle-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 180px;
+            text-align: center;
+        }
+
+        .middle-item img {
+            width: 92px;
+            height: 80px;
+            margin-top: 35px;
+            object-fit: contain;
+        }
+
+        .middle-item p {
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+            margin-top: 23px;
+        }
+
+        .two {
+            margin-top: 180px;
+            /* 减少顶部距离 */
+            height: auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .two-content {
+            display: flex;
+            /* 使用flex布局实现水平排列 */
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .two-left {
+            flex: 1;
+            max-width: 800px;
+        }
+
+        .two-left-title {
+            margin-top: 132px;
+            /* margin-left: 197px; 移除左边距，由父容器控制 */
+            width: 430px;
+        }
+
+        .two-left-text {
+            color: #8389A8;
+            font-size: 28px;
+            width: 563px;
+            height: 137px;
+            /* margin-left: 197px; 移除左边距，由父容器控制 */
+            margin-top: -20px;
+        }
+
+        .two-right {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .two-right-img {
+            width: 620px;
+            height: 521px;
+            margin-left: 30px;
+            /* 添加右边距 */
+        }
+
+        .three img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 新增的four区块 */
+        .four {
+            width: 100%;
+            height: 650px;
+            /* background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); */
+            margin-top: 100px;
+            display: flex;
+            align-items: center;
+        }
+
+        .four-content {
+            display: flex;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .four-left {
+            flex: 1;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .four-left-img {
+            width: 620px;
+            height: 521px;
+            object-fit: contain;
+            margin-left: -80px;
+        }
+
+        .four-right {
+            flex: 1;
+            padding-left: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .four-right-title {
+            width: 430px;
+            margin-bottom: 30px;
+        }
+
+        .four-right-text {
+            font-size: 28px;
+            color: #333;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        /* 新增的five区块 */
+        .five {
+            position: relative;
+            width: 100%;
+            height: 700px;
+            background-image: url('./images/five-img.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin-top: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .five::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* background: rgba(0, 0, 0, 0.6); */
+            z-index: 1;
+        }
+
+        .five-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .five-title {
+            font-size: 60px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+            /* text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); */
+        }
+
+        .five-subT {
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #666;
+            /* text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); */
+        }
+
+        .five .download-buttons {
+            margin: 0 auto;
+            justify-content: center;
+        }
+
+        .five .download-btn {
+            background: #333;
+            color: white;
+            font-weight: bold;
+            padding: 15px 40px;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .five .download-btn:hover {
+            background: #333;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer {
+            background: #000;
+            height: 137px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            padding: 20px;
+        }
+
+        .footer span {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 头部导航 -->
+    <div class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <img src="./images/logo.png" alt="海马记单词 Logo" class="logo-image">
+                    </div>
+                    <span class="logo-text">海马记单词</span>
+                </div>
+                <div class="download-buttons">
+                    <button class="download-btn">
+                        <img src="./images/apple_logo.png" alt="" class="app-icon">
+                        立即下载
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- 主要内容 -->
+    <div class="main-content">
+        <div class="relative-container">
+            <div class="container">
+                <div class="hero-image">
+                    <div class="hero-section">
+                        <div class="hero-text">
+                            <h1 class="hero-title">海马记单词</h1>
+                            <p class="hero-description">
+                                还在为记单词发愁？快试试海马记单词app！它根据艾宾浩斯遗忘曲线，智能规划学习进程。提供海量单词库，同步教材，从小学到考研词汇全覆盖。趣味学习模式多样，闯关、拼写、配对游戏帮你告别枯燥，快速提升词汇量，学习效率拉满！
+                            </p>
+                            <button class="cta-button">
+                                <img src="./images/apple_logo.png" alt="" class="app-icon">
+                                立即下载
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="middle-floating">
+                    <div class="middle-top-img">
+                        <img src="./images/middle_title.png" alt="">
+                    </div>
+                    <div class="middle-items">
+                        <div class="middle-item">
+                            <img src="./images/item_0.png" alt="">
+                            <p>拆分拼写</p>
+                        </div>
+                        <div class="middle-item">
+                            <img src="./images/item_1.png" alt="">
+                            <p>字母拼写</p>
+                        </div>
+                        <div class="middle-item">
+                            <img src="./images/item_2.png" alt="">
+                            <p>英文选义</p>
+                        </div>
+                        <div class="middle-item">
+                            <img src="./images/item_3.png" alt="">
+                            <p>中文选词</p>
+                        </div>
+                        <div class="middle-item">
+                            <img src="./images/item_4.png" alt="">
+                            <p>单词对对碰</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="two">
+            <div class="two-content">
+                <div class="two-left">
+                    <img class="two-left-title" src="./images/two_img.png" alt="">
+                    <p class="two-left-text">依托艾宾浩斯遗忘曲线，智能追踪你的记忆轨迹，在遗忘临界点精准推送复习内容，让每个单词都刻进长期记忆。</p>
+                </div>
+                <div class="two-right">
+                    <img class="two-right-img" src="./images/two_right_img.png" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="three">
+            <img src="./images/three_img.png" alt="" srcset="">
+        </div>
+
+        <!-- 新增的four区块 -->
+        <div class="four">
+            <div class="four-content">
+                <div class="four-left">
+                    <img class="four-left-img" src="./images/four_left_img.png" alt="">
+                </div>
+                <div class="four-right">
+                    <img class="four-right-title" src="./images/four-right-title.png" alt="">
+                    <p class="four-right-text">
+                        从小学课本到考研大纲，从日常口语到商务英语，百万级词库精准匹配你的学习需求。闯关打卡、情景联想、语音跟读……告别枯燥重复，让背单词变成一场有趣的闯关游戏。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 新增的five区块 -->
+        <div class="five">
+            <div class="five-content">
+                <div class="five-title">海马记单词</div>
+                <div class="five-subT">让背单词像呼吸一样自然</div>
+                <div class="download-buttons">
+                    <button class="download-btn">
+                        <img src="./images/apple_logo.png" alt="" class="app-icon">
+                        立即下载
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span class="footer-copy">Copyright © 2020 All Rights Reserved</span>
+            <span class="footer-version">版权所有 ：徐州市思容教育咨询有限公司</span>
+            <span class="footer-num">沪ICP备15021857号-4</span>
+        </div>
+    </div>
+</body>
+
+</html>
